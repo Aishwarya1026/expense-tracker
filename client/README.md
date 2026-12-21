@@ -1,16 +1,96 @@
-# React + Vite
+# Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+Expense Tracker is a MERN stack web application that helps users manage their daily expenses. Users can add, view, edit, delete, and categorize their expenses.
 
-Currently, two official plugins are available:
+## Technologies Used
+- **Frontend:** React.js, HTML, CSS, JavaScript, Vite
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
+- **ODM:** Mongoose
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Add new expenses.
+- View all expenses.
+- Edit existing expenses.
+- Delete expenses.
+- Categorize expenses.
+- View total expenses.
+- Validate required fields.
+- Prevent zero or negative amounts.
 
-## React Compiler
+## Project Structure
+```text
+client/
+├── src/
+│   ├── components/
+│   │   ├── ExpenseForm.jsx
+│   │   └── ExpenseList.jsx
+│   ├── pages/
+│   │   └── Home.jsx
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+└── package.json
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+server/
+├── models/
+│   └── Expense.js
+├── routes/
+│   └── expenseRoutes.js
+└── server.js
+```
 
-## Expanding the ESLint configuration
+## Installation and Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Aishwarya1026/expense-tracker.git
+cd expense-tracker
+```
+
+### 2. Backend Setup
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the server folder:
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/expense_tracker
+```
+
+Start the backend:
+```bash
+npm run dev
+```
+
+### 3. Frontend Setup
+Open another terminal:
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Frontend URL: http://localhost:5173
+
+Backend URL: http://localhost:5000
+
+Make sure MongoDB is running before starting the backend.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/expenses | Get all expenses |
+| POST | /api/expenses | Add an expense |
+| PUT | /api/expenses/:id | Update an expense |
+| DELETE | /api/expenses/:id | Delete an expense |
+
+## GitHub Repository
+https://github.com/Aishwarya1026/expense-tracker
+
+## Author
+Aishwarya Anjutagi
